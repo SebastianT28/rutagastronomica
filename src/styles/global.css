@@ -1,1 +1,59 @@
 @import "tailwindcss";
+
+@theme {
+  /* Paleta oficial — Manual de Marca La Ruta Gastronómica Arequipa (p. 14) */
+  --color-brand-primary: #9a1914;
+  --color-brand-accent: #da1c16;
+  --color-ink-primary: #231f20;
+  --color-surface-dark: #13110c;
+  --color-ink-muted: #666362;
+  --color-surface-muted: #e1e0e0;
+  --color-surface-light: #ffffff;
+
+  /* Tipografía de marca (titular serif editorial en sustitución temporal de Vera Humana 95 Bold + Noto Sans oficial) */
+  --font-display: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-sans: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface-light);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-surface-light);
+    color: var(--color-ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 0.125rem solid var(--color-brand-primary);
+    outline-offset: 0.1875rem;
+  }
+}
+
+@keyframes simmer-glow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.simmer-dot {
+  animation: simmer-glow 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simmer-dot {
+    animation: none;
+  }
+}
